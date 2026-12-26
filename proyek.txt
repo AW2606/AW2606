@@ -1,0 +1,28 @@
+# Proyek yang tampil di profil, urut dari atas.
+# Hapus tanda # di depan nama untuk menampilkan, tambahkan # untuk menyembunyikan.
+
+Novel
+adhitya-portfolio
+posyandu
+waskita
+aistell-backup
+benediktus-sm/GCS-TD2026
+
+# --- repo lain ---
+# pemrograman_web_itera_124140007
+# GameSpesial
+# uts-paw
+# IF25-22014-Pengembangan-Aplikasi-Web
+# pemweb
+# IF25-22017-Pengembangan-Aplikasi-Mobile
+# Tugas_Praktikum_PAM
+# fotodokumtugas
+# MyProfileApp
+# NewsFeedSimulator
+# MyFirstKMPApp
+# Prengwin
+# Tubes_SIGMABOY
+# DTD17
+# LAPRAK-ASD-RD-007
+# TBFO
+# Portofolio

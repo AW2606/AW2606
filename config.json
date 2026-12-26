@@ -1,0 +1,23 @@
+{
+  "warna": "merah",
+  "nama": [
+    "ADHITYA",
+    "WARMAN"
+  ],
+  "tagline": [
+    "Web developer · TypeScript & Python",
+    "Membangun aplikasi web & mobile",
+    "Terus belajar, terus ngoding"
+  ],
+  "motto": "Terkadang, diam adalah jawaban paling lantang",
+  "skill": [
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "Kotlin",
+    "HTML",
+    "CSS",
+    "C++",
+    "Git"
+  ]
+}

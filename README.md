@@ -15,6 +15,4 @@
 <a href="https://github.com/AW2606/aistell-backup"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-aistell-backup-dark.svg"><img src="assets/project-aistell-backup-light.svg" width="49%" alt="project-aistell-backup"></picture></a>
 <a href="https://github.com/benediktus-sm/GCS-TD2026"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-GCS-TD2026-dark.svg"><img src="assets/project-GCS-TD2026-light.svg" width="49%" alt="project-GCS-TD2026"></picture></a>
 
-<sub>📫 <a href="mailto:adhityawarman20060426@gmail.com">adhityawarman20060426@gmail.com</a></sub>
-
 </div>
