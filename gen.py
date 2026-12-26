@@ -1,5 +1,5 @@
 """Membuat semua SVG profil. Di GitHub Actions data diambil langsung dari API GitHub."""
-import json, os, random, urllib.request
+import base64, json, os, random, urllib.request
 from html import escape
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open("data.json"))
@@ -11,7 +11,7 @@ def fetch():
     token = os.environ.get("GH_TOKEN")
     if not token:
         return
-    q = """query($u:String!){user(login:$u){followers{totalCount}following{totalCount}
+    q = """query($u:String!){user(login:$u){avatarUrl(size:104) followers{totalCount}following{totalCount}
     repositories(first:100,ownerAffiliations:OWNER,privacy:PUBLIC){totalCount nodes{nameWithOwner primaryLanguage{name color}}}
     contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{contributionLevel}}}}}}"""
     req = urllib.request.Request("https://api.github.com/graphql",
@@ -23,6 +23,7 @@ def fetch():
     for r in u["repositories"]["nodes"]:
         p = r["primaryLanguage"] or {}
         D["repo"][r["nameWithOwner"]] = [p.get("name", ""), p.get("color") or "#8b949e"]
+    D["foto"] = base64.b64encode(urllib.request.urlopen(u["avatarUrl"]).read()).decode()
     D.update(total=c["totalContributions"], followers=u["followers"]["totalCount"],
              following=u["following"]["totalCount"], repos=u["repositories"]["totalCount"],
              cal=[[lv[d["contributionLevel"]] for d in w["contributionDays"]] for w in c["weeks"]])
@@ -82,10 +83,17 @@ def typing(t, x, y, lines):
 
 def hero(th, t):
     b = []
-    for y, row in enumerate(D["avatar"]):
-        for x, c in enumerate(row):
-            if c:
-                b.append(sq(34 + x*6, 34 + y*6, 5.3, c, (x + y)*.016 + random.random()*.25, "n"))
+    if D.get("foto"):
+        kind = "png" if D["foto"].startswith("iVBOR") else "jpeg"
+        gaps = "".join(f"M{34 + i*6} 34v312M34 {34 + i*6}h312" for i in range(1, 52))
+        b.append(f'<clipPath id="pp"><circle cx="190" cy="190" r="156"/></clipPath><g clip-path="url(#pp)">'
+                 f'<image x="34" y="34" width="312" height="312" preserveAspectRatio="xMidYMid slice" style="image-rendering:pixelated" href="data:image/{kind};base64,{D["foto"]}"/>'
+                 f'<path d="{gaps}" stroke="{t["bg"]}" stroke-width=".7"/></g>')
+    else:
+        for y, row in enumerate(D["avatar"]):
+            for x, c in enumerate(row):
+                if c:
+                    b.append(sq(34 + x*6, 34 + y*6, 5.3, c, (x + y)*.016 + random.random()*.25, "n"))
     b.append(f'<rect x="34" y="34" width="312" height="3" fill="{t["lv"][4]}" opacity=".7"><animate attributeName="y" values="34;343;34" dur="5s" repeatCount="indefinite"/></rect>')
     words = [w.upper() for w in C["nama"]][:2]
     cell = min(13.6, 570 / max(len(w)*6 - 1 for w in words))
